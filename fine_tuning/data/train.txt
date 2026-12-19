@@ -1,0 +1,36 @@
+
+A business intelligence dashboard provides a visual representation of important business metrics and key performance indicators. It combines information from multiple data sources into charts, tables and other visual elements. Managers use dashboards to monitor performance, identify trends and make informed decisions.
+
+A data warehouse is a centralized repository designed to store integrated historical data from multiple sources. It is optimized for analytical queries and reporting rather than routine transactional operations. Organizations use data warehouses to analyze business performance over time.
+
+ETL stands for Extract, Transform and Load. It is a data integration process in which information is extracted from source systems, transformed into a consistent format and loaded into a destination such as a data warehouse.
+
+ELT stands for Extract, Load and Transform. Unlike traditional ETL, data is loaded into the destination before transformations are performed. This approach is commonly used with modern cloud data platforms that provide scalable processing capabilities.
+
+A fact table stores measurable business events such as sales transactions, payments or website visits. It typically contains numeric measures and references to dimension tables. Fact tables form the foundation of many analytical queries.
+
+A dimension table contains descriptive information used to analyze facts. Common dimensions include customers, products, employees and dates. Dimensions provide the context needed to group, filter and compare business measures.
+
+A star schema is a dimensional data model consisting of a central fact table connected to multiple dimension tables. Its simple structure makes analytical queries easier to understand and often improves query performance in business intelligence systems.
+
+OLAP stands for Online Analytical Processing. It enables users to analyze data across multiple dimensions. Common OLAP operations include drill down, roll up, slice and dice. These operations help users explore data at different levels of detail.
+
+A key performance indicator is a measurable value used to evaluate progress towards a business objective. Examples include revenue growth, customer retention, operating costs and customer satisfaction. Effective KPIs should be clearly defined and aligned with organizational goals.
+
+Data quality describes how suitable data is for its intended use. Important dimensions of data quality include accuracy, completeness, consistency, validity and timeliness. Poor data quality can produce misleading reports and lead to incorrect business decisions.
+
+A data pipeline automates the movement and processing of information between systems. It may include data extraction, validation, transformation, storage and delivery. Reliable data pipelines are important for maintaining accurate and timely analytical information.
+
+Unit testing verifies individual software components in isolation. A unit test typically checks a function or method against expected results. Automated unit tests help developers identify defects early and make code changes with greater confidence.
+
+Integration testing verifies that multiple software components work correctly together. It focuses on interactions between modules, services, databases and external systems. Integration tests can reveal problems that are not visible when components are tested independently.
+
+Regression testing checks whether changes to software have unintentionally affected existing functionality. It is commonly performed after bug fixes, enhancements and system upgrades. Automated regression suites help teams detect unexpected changes quickly.
+
+A continuous integration pipeline automatically builds and tests software changes. Developers frequently integrate code into a shared repository, where automated checks identify compilation errors, test failures and other quality issues.
+
+Data lineage describes the origin, movement and transformation history of data. It helps organizations understand where information came from, how it was processed and which reports or systems depend on it.
+
+A data mart is a smaller, subject-oriented data repository designed to serve the analytical needs of a particular business department or function. Examples include finance, sales and human resources data marts.
+
+A semantic layer provides business-friendly definitions of data entities, metrics and relationships. It helps different teams use consistent business terminology and calculations when building analytical reports.

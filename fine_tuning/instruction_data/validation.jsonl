@@ -1,0 +1,5 @@
+
+{"instruction":"What is a data reconciliation process?","response":"Data reconciliation compares information from two or more systems to verify that corresponding records and values agree. It helps identify missing transactions, incorrect balances and data transfer problems."}
+{"instruction":"What is a smoke test in software testing?","response":"A smoke test is a preliminary test that checks whether the most important application functions work after a new build or deployment. It helps identify major problems before detailed testing begins."}
+{"instruction":"What is a semantic layer in business intelligence?","response":"A semantic layer provides business-friendly definitions of data entities, metrics and relationships. It helps different teams use consistent business terminology and calculations in their reports."}
+{"instruction":"What is change data capture?","response":"Change data capture, or CDC, identifies and records changes made to data in a source system. These changes can then be transferred to downstream systems without repeatedly processing the entire dataset."}
