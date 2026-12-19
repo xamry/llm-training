@@ -1,7 +1,35 @@
-# LLM Training Project
-A learning project to learn and validate understanding of LLM training, Evaluation, Fine-tuning etc.
+# Practical LLM Training and Fine-Tuning
+A hands-on exploration of Large Language Model training and customization using PyTorch and Hugging Face Transformers.
 
-## How I had setup this project (You don't need to do it)
+Covers training GPT-style models from random initialization, evaluating model performance, domain adaptation, and instruction fine-tuning of pretrained language models.
+
+The project focuses on understanding the underlying concepts through practical experiments using CPU-based hardware, with an emphasis on reproducibility, experimentation and learning.
+
+## Experiments completed and key learning
+GPT-2 from scratch: Model initialization and training loops
+Training evaluation: Training loss versus validation loss
+Training duration: Effect of additional training
+Learning-rate experiment: Effect of optimizer configuration
+Domain adaptation: Fine-tuning on specialized text
+Instruction fine-tuning: Instruction-response training and prompt masking
+
+## Environment
+- Windows 11
+- Python 3.13
+- PyTorch (CPU)
+- Intel Core Ultra 5
+- 16 GB RAM
+- Hugging Face Transformers
+
+## Limitations
+- Small training datasets.
+- Small models.
+- CPU-based training.
+- Limited instruction-following capability.
+- Not intended for production use.
+
+
+## How did I setup this project (You don't need to do it)
 uv init llm-training
 cd llm-training\
 uv python pin 3.13
@@ -11,22 +39,22 @@ uv sync
 uv run python -c "import torch; print('PyTorch:', torch.__version__); print('CUDA:', torch.cuda.is_available()); print('Threads:', torch.get_num_threads())"
 mkdir checkpoints
 
-# Usage
-## LLM training from scratch
-### Train a model from scratch and save it
+## Usage
+### LLM training from scratch
+#### Train a model from scratch and save it
 cd from_scratch
 uv run python train.py  
 
 (Trains the model and saved it in checkpoints/tiny-gpt folder. You can change different paframeters as experiments and train different models for comparison. Each time rename the tiny-gpt folder accordingly)  
 
-### Evaluate a saved model
+#### Evaluate a saved model
 uv run python evaluate.py
 (Reads model from checkpoints/tiny-gpt folder and evaluates training and validation loss)
 
 uv run python evaluate.py --checkpoint tiny-gpt-experiment2 
 (Reads model from checkpoints/tiny-gpt-experiment2 folder and evaluates training and validation loss)
 
-### Generate text from the saved model
+#### Generate text from the saved model
 uv run python inference.py
 (Reads model from checkpoints/tiny-gpt folder, asks for a prompt and generates text)
 
@@ -38,111 +66,85 @@ The history of
 Science and technology
 The United States
 
-## 1. Experiment 1 (Baseline) (took less than a minute)
-Training Text = First 2000 rows
-BLOCK_SIZE = 64
-BATCH_SIZE = 4
-TRAINING_STEPS = 100
-EMBEDDING_DIM = 64
-TRANSFORMER_LAYERS = 2
-ATTENTION_HEADS = 4
-LEARNING_RATE = 0.0003
-   
-3.32M parameters
-Initial loss 10.6649
-Final loss 8.6415
-The loss decreased by approximately 19%.
-   
-Inference Result: Mostly incoherent output.
+### LLM fine-tuning
 
-## 2. Experiment 2 (took ~2 minutes)
-Training Text = Entire WikiText-2 training split (2.4 million tokens)
-BLOCK_SIZE = 64
-BATCH_SIZE = 4
-TRAINING_STEPS = 1000
-EMBEDDING_DIM = 64
-TRANSFORMER_LAYERS = 2
-ATTENTION_HEADS = 4
-LEARNING_RATE = 0.0003
-   
-3.32M parameters
-Initial loss 8.7356
-Final loss 6.92
-The loss decreased by approximately 20.7%
-3.32M parameters
-   
-Inference Result: Learned some language patterns, but generated repetitive text.
+#### Step 1: Load a pre-trained model
+We'll use a small pretrained model DistilGPT-2 and gradually adapt it towards software engineering and business intelligence topics. This first exercise is not yet full instruction fine-tuning (because DistilGPT-2 is a text-generation model, not an instruction-following assistant). We're teaching the model to continue domain-specific text.
+- baseline.py - Loads a pretrained model DistilGPT2 and tries a few prompts to check its current performance:
 
-## 3. Experiment 3 (~26 minutes)
-Training Text = Entire WikiText-2 training split (2.4 million tokens)
-BLOCK_SIZE = 128
-BATCH_SIZE = 4
-TRAINING_STEPS = 5000
-EMBEDDING_DIM = 128
-TRANSFORMER_LAYERS = 4
-ATTENTION_HEADS = 4
-LEARNING_RATE = 0.0003
-   
-7.24M parameters
-Initial loss 7.7524
-Final loss 5.73
-The loss decreased by approximately 17.2%
+cd fine_tuning
+uv run python baseline.py
 
-## 4. Experiment 4 (~ 70 minutes)
-Training Text = Entire WikiText-2 training split (2.4 million tokens)
-BLOCK_SIZE = 128
-BATCH_SIZE = 4
-TRAINING_STEPS = 7500
-EMBEDDING_DIM = 128
-TRANSFORMER_LAYERS = 4
-ATTENTION_HEADS = 4
-LEARNING_RATE = 0.0003
-   
-7.24M parameters
-Initial loss 7.7524
-Final loss 5.4748
-The loss decreased by approximately 29.37   
-Inference Result: Better grammatically correct sentences.
+#### Step 2: Prepare our fine-tuning dataset
+data/train.txt - Training dataset. The model learns from these paragraphs by predicting their next tokens.
+data/validation.txt -  Validation dataset. Not used during training. We use these paragraphs to check whether the model has learned patterns that generalize beyond its training examples.
 
-## 5. Experiment 5 (~  minutes)
-Training Text = Entire WikiText-2 training split (2.4 million tokens)
-BLOCK_SIZE = 128
-BATCH_SIZE = 4
-TRAINING_STEPS = 7500
-EMBEDDING_DIM = 128
-TRANSFORMER_LAYERS = 4
-ATTENTION_HEADS = 4
-LEARNING_RATE = 0.0001
+#### Step 3: Fine-tune the model (time taken: 39 seconds)
+uv run python finetune.py
 
-   
-7.24M parameters
-Initial loss 
-Final loss 
-The loss decreased by approximately  
-Inference Result: 
+#### Step 4: Test the fine-tuned model
 
-## 6. Evaluation (Measuring learning quality)
-All parameters are same
+uv run python inference.py
 
-Result from Experiment 1 checkpoint (Baseline)
--------------------------
-Training loss:   8.8803
-Validation loss: 8.8985
+### Step 5 : Instruction fine-tuning
+In Instruction fine-tuning, the model learns to respond to a user instruction rather than simply continue an arbitrary paragraph.
+The insstruction dataset is typically in the format:
 
-Result from Experiment 2 checkpoint
--------------------------
-Training loss:   6.8863
-Validation loss: 6.9506
+--### Instruction:
+Question
 
-Results from Experiment 3 checkpoint
--------------------------
-Training loss:   5.5688
-Validation loss: 5.8844
+--### Response:
+Answer
 
-Results from Experiment 4 checkpoint
--------------------------
-Training loss:   5.2875
-Validation loss: 5.7266
+Here model learn the response specific to an instruction, not merely reproduce/ complete the text in instruction. This can be achieved by a technique called "Prompt masking". Here the model sees the complete sequence (prompt, instruction and response) but loss is calculated only on the response.
+
+uv run python instruction_finetune.py
+
+### Step 6 : Test Instruction following
+
+uv run python instruction_inference.py
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

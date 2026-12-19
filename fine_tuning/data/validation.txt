@@ -1,0 +1,8 @@
+
+A data freshness indicator shows how recently information was updated. It helps report consumers understand whether the information they are viewing reflects the latest available data.
+
+A smoke test is a preliminary software testing activity that checks whether the most important application functions work after a new build or deployment. It helps identify major problems before more extensive testing begins.
+
+A data reconciliation process compares information from two or more systems to verify that corresponding records and values agree. It is commonly used to identify missing transactions, incorrect balances and data transfer problems.
+
+A slowly changing dimension is a data warehousing technique used to manage changes in descriptive attributes over time. Different approaches determine whether historical values are overwritten or preserved when dimension information changes.
